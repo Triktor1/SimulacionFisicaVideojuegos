@@ -6,7 +6,7 @@ Emissor::Emissor(ParticleSystem* ps, ParticleType type, Vector3D pos, Vector3D d
 	: m_engine(std::random_device{}()), partSystem(ps), type(type), pos(pos), dir(dir.normalize()), minVel(minVel), maxVel(maxVel),
 	minScale(minScale), maxScale(maxScale), freq(freq), lifeTime(lifeTime), color(color), interpolatedColor1(Vector4(1, 1, 1, 1)),
 	interpolatedColor2(Vector4(0, 0, 0, 0)), active(true), gravity(Vector3D(0, -10.0f, 0)), normalMean(1), normalStddev(0),
-	randomColor(false), interpolatedColor(false) {
+	randomColor(false), interpolatedColor(false), reduceScale(true) {
 	if (ps) {
 		ps->registerEmissor(this);
 	}

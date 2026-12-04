@@ -10,13 +10,17 @@ ProjectileLauncher::ProjectileLauncher() {
 
 //Para darle un valor distinto de gravedad al generador de gravedad
 void ProjectileLauncher::setGravity(Vector3D g) {
-	gravityForce->setGravity(g);
+	for (Projectile* p : projectiles) {
+		p->setGravityReal(g);
+	}
 }
 
 //Cada vez que se llama a este método se añade un proyectil nuevo con los parámetros que le des y se le añade gravedad
 //Usando el mismo generador para todos los proyectiles
 Projectile* ProjectileLauncher::shoot(Vector3D pos, Vector3D velSim, Vector3D velReal, float r, Vector3D gravityReal, float mass, Vector4 color, float d) {
 	projectiles.push_back(new Projectile(pos, velSim, velReal, r, gravityReal, mass, color, d));
+	//gravityForce->setGravity(projectiles.back()->getGravityReal());
+	gravityForce->setGravity(projectiles.back()->getGravitySim());
 	projectiles.back()->addForceGenerator(gravityForce);
 	return projectiles.back();
 }

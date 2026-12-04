@@ -1,6 +1,6 @@
 #include "GravityForceGenerator.h"
 #include "Particle.h"
-
+#include <iostream>
 GravityForceGenerator::GravityForceGenerator(Vector3D gravity) :
 	gravity(gravity) {
 }
@@ -16,4 +16,5 @@ void GravityForceGenerator::updateForce(Particle* particle, double dt) {
 
 void GravityForceGenerator::setGravity(Vector3D g) {
 	gravity = g;
+	std::cout << g.x << " " << g.y << " " << g.z << std::endl;
 }

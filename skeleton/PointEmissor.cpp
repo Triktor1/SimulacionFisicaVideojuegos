@@ -16,7 +16,6 @@ Particle* PointEmissor::getNewParticle(ParticleType type) {
 			p->setLifeTime(l);
 			p->setOriginalLifeTime(l);
 			p->setVel((dir.normalize() * newFloat(minVel, maxVel)));
-			//if (type == PROJECTILE) static_cast<Projectile*>(p)->setVelReal(p->getVel() / 5);
 			p->setColor(color);
 			p->setScale(p->getOriginalScale());
 			if (type == STATIC && static_cast<StaticParticle*>(p)->getEnlarge()) {

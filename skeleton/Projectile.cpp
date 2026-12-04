@@ -13,3 +13,8 @@ void Projectile::recalculateValues() {
 	mass = massReal * pow(velReal.magnitude() / velMag, 2);
 	w = 1 / mass;
 }
+
+Vector3D Projectile::getGravitySim() {
+	Vector3D velProportion = vel / velReal;
+	return gravityReal * (velProportion * velProportion);
+}

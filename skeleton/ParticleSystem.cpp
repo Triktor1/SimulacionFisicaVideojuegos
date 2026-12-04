@@ -26,11 +26,17 @@ void ParticleSystem::update(float dt) {
 				p->verlet(dt);
 
 				float lifeProportion = p->getLifeTime() / p->getOriginalLifeTime();
+				bool redScale = reduceScale;
 				Emissor* e = p->getActualEmissor();
-				if (e && e->getInterpolatingColors())
-					p->setColor(e->getActualInterpolatedColor(lifeProportion));
+				if (e) {
+					//Si la reducción de escala del emisor está desactivada, toma prioridad
+					redScale = reduceScale && e->getReduceScale();
+
+					if (e->getInterpolatingColors())
+						p->setColor(e->getActualInterpolatedColor(lifeProportion));
+				}
 				//Reducimos el tamaño en función de su tamaño original y la vida que ha perdido
-				if (reduceScale) {
+				if (redScale) {
 					float sc = 0;
 					//Hago static cast aunque es un vector de Particle porque sé al 100% 
 					//que la partícula es de tipo StaticParticle por la comprobación previa

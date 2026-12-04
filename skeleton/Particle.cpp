@@ -8,6 +8,8 @@ Particle::Particle(Vector3D pos, Vector3D vel, float r, Vector4 color, float d, 
 	pose = physx::PxTransform(pos);
 	renderItem = new RenderItem(CreateShape(physx::PxSphereGeometry(1.0f)), &pose, color);
 	renderItem->scale = getScale();
+	if (mass == 0) 
+		mass = 0.0001;
 	w = 1 / mass;
 }
 

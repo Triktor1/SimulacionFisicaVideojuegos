@@ -15,7 +15,7 @@ void P3S_Scene1::init() {
 	emissors.push_back(sphereEm);
 	emissors.back()->setRandomColors(true);
 
-	wfg = new WhirlwindForceGenerator(Vector3D(0, 40, 0), 10, 400, 60, 400);
+	wfg = new WhirlwindForceGenerator(Vector3D(0, 40, 0), 1, 400, 60, 400);
 	generators.push_back(wfg);
 	ps->addGeneratorToAll(wfg);
 
